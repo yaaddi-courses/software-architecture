@@ -54,7 +54,7 @@ Together they point to a cause in about five minutes: a slow card provider. With
 ## A common mistake {#mistake}
 A common slip is collecting logs only and hoping to search them in a crisis. Without metrics you cannot see trends, and without traces you cannot follow a request across services.
 
-A second slip is looking at averages. Use percentiles such as the 95th, which show how the slowest requests behave.
+A second slip is looking at averages. Use percentiles such as the 95th. A percentile is a cut-off value: the 95th percentile is the time that 95 out of 100 requests beat, so it shows how the slowest requests behave.
 
 ## Key points {#key-points}
 - Observability is being able to understand a running system from the data it produces.

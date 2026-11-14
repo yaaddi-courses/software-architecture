@@ -35,7 +35,7 @@ How do you make a slow lookup fast? You keep a copy somewhere quicker to reach t
 The price is that the copy can become stale. If the product price changes, the cache may still show the old one until it expires or is cleared. Choosing how long to keep the data is a trade of freshness for speed. Caching is hard to get right, because deciding when a copy is out of date is the difficult part.
 
 ## A worked example {#example}
-First, let's look at a replica that lags behind, which is eventual consistency.
+First, let's look at a replica that lags behind, which is eventual consistency. A replica is a second copy of the data, and the primary is the copy that receives the writes.
 
 ```python
 primary = {"stock": 5}

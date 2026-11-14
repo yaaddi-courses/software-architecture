@@ -45,7 +45,7 @@ Then the withdrawal is refused
 And the balance is still 50 dollars
 ```
 
-A developer turns this into a test, using TDD: first the test fails, because the rule does not exist. Then the rule is written and the test passes. The business expert can read the example and say, "the overdraft limit is 100, so this should be allowed". That one correction, found in a five-line example, saves a whole release.
+A developer turns this into a test, using TDD: first the test fails, because the rule does not exist. Then the rule is written and the test passes. The business expert can read the example and say, "the overdraft limit is 100, so this should be allowed". That one correction, found in a four-line example, saves a whole release.
 
 ## A common mistake {#mistake}
 A common slip is using domain-driven design for a simple system that is mostly storing and showing data. It adds effort without payoff. It shines where the business rules are complex.

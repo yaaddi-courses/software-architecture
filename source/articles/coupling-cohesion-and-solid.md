@@ -35,12 +35,17 @@ They are guidelines, not laws. Applied without judgment, they can produce too ma
 The following program separates the "what to send" from the "how to send it", which reduces coupling and follows dependency inversion.
 
 ```python
-class SmsSender:
+class Sender:
+    def send(self, message):
+        raise NotImplementedError
+
+
+class SmsSender(Sender):
     def send(self, message):
         return f"SMS: {message}"
 
 
-class EmailSender:
+class EmailSender(Sender):
     def send(self, message):
         return f"EMAIL: {message}"
 
@@ -60,7 +65,7 @@ Let's read it:
 1. `notify` has one job: pass a message to a sender. That is cohesion.
 2. It does not know which sender it receives, as long as it has a `send` method. That is low coupling and dependency inversion.
 3. To add a push notification, you write a new class and change nothing in `notify`. That is open/closed.
-4. Both senders can be used wherever a sender is expected. That is Liskov substitution.
+4. Both `SmsSender` and `EmailSender` are subtypes of `Sender`, so either can be used wherever a `Sender` is expected, without surprises. That is Liskov substitution.
 5. The concern of deciding what to say is separate from the concern of delivering it. That is separation of concerns.
 
 Now count the cost of a change. If `notify` had built-in checks such as `if kind == "sms"`, adding a third channel would mean editing it, and each edit risks breaking the first two. With the design above, a new channel adds one class and zero edits to working code.

@@ -43,6 +43,8 @@ print(q.get())
 # order-1
 ```
 
+This snippet uses Python's in-memory `Queue` only to illustrate putting and taking messages. It is not durable and runs in one program. A real broker such as RabbitMQ keeps messages safely between separate programs.
+
 Let's read it:
 
 1. The checkout code puts a message on the queue for each order and returns to the customer at once. It does not wait for any email to be sent.
