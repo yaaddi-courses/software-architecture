@@ -95,5 +95,6 @@
     "Documenting Architecture (the C4 Model)",
     "Making Architecture Trade-offs",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "software-architecture.yaaddi"
 }
